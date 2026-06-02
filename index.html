@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>not A but B / not only A but also B トレーナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6efe3;
+    --paper-2:#efe5d4;
+    --ink:#2a2220;
+    --ink-soft:#5d524c;
+    --ink-faint:#8c8077;
+    --vermilion:#cf3a23;
+    --vermilion-deep:#a82c18;
+    --vermilion-wash:#f7ddd4;
+    --pine:#2f7d56;
+    --pine-deep:#1f5d3e;
+    --pine-wash:#dcebdf;
+    --gold:#c08a2d;
+    --line:#ddd0bd;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(42,34,32,.04), 0 18px 40px -24px rgba(42,34,32,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(circle at 12% -8%, #fbf5ea 0%, transparent 45%),
+      radial-gradient(circle at 92% 0%, #f2e7d4 0%, transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    line-height:1.85;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px;
+  }
+  ::selection{background:var(--vermilion);color:#fff}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{padding:46px 0 26px;position:relative}
+  .eyebrow{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:500;
+    color:var(--vermilion);letter-spacing:.04em;font-size:15px;margin-bottom:6px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--vermilion);display:inline-block}
+  h1{
+    font-family:"Shippori Mincho",serif;font-weight:800;
+    font-size:clamp(28px,7vw,42px);line-height:1.3;letter-spacing:.01em;
+  }
+  h1 .en{font-family:"Fraunces",serif;font-weight:900;font-style:normal}
+  h1 .slash{color:var(--vermilion);font-weight:600;margin:0 .12em}
+  .sub{color:var(--ink-soft);font-size:14.5px;margin-top:12px;max-width:60ch}
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:30;background:rgba(246,239,227,.9);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);margin:14px 0 0;
+  }
+  .tabs-inner{max-width:760px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
+  .tab{
+    appearance:none;border:none;background:none;cursor:pointer;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:16px;
+    color:var(--ink-faint);padding:16px 14px 14px;position:relative;letter-spacing:.04em;
+    transition:color .2s;
+  }
+  .tab .n{font-family:"Fraunces",serif;font-style:italic;font-size:12px;margin-right:6px;opacity:.7}
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .tab[aria-selected="true"]::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;
+    background:var(--vermilion);border-radius:3px 3px 0 0;
+  }
+  .tab:hover{color:var(--ink-soft)}
+
+  main{padding-top:30px}
+  .panel{display:none;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+  .panel.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- Lesson ---------- */
+  .lead{font-size:15.5px;color:var(--ink-soft);margin-bottom:30px}
+  .lead b{color:var(--ink);font-weight:700}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+  @media(max-width:620px){.duo{grid-template-columns:1fr}}
+  .pcard{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .pcard.repl{border-top:4px solid var(--vermilion)}
+  .pcard.add{border-top:4px solid var(--pine)}
+  .ptag{
+    font-family:"Fraunces",serif;font-weight:600;font-size:13px;letter-spacing:.02em;
+    display:inline-block;padding:3px 11px;border-radius:30px;margin-bottom:12px;
+  }
+  .repl .ptag{background:var(--vermilion-wash);color:var(--vermilion-deep)}
+  .add .ptag{background:var(--pine-wash);color:var(--pine-deep)}
+  .pcard h3{font-family:"Shippori Mincho",serif;font-size:19px;font-weight:800;margin-bottom:4px}
+  .pcard .gloss{font-size:13px;color:var(--ink-faint);margin-bottom:14px}
+  .formula{
+    font-family:"Fraunces",serif;font-size:17px;font-weight:600;line-height:1.5;
+    padding:12px 14px;background:var(--paper-2);border-radius:10px;margin-bottom:6px;
+  }
+  .formula .A{font-style:italic}.formula .B{font-style:italic}
+  .repl .formula .neg{color:var(--vermilion);font-weight:900}
+  .add .formula .neg{color:var(--pine);font-weight:900}
+  .mean{font-size:14px;color:var(--ink-soft);margin-top:10px}
+  .mean .truth{font-weight:700}
+  .repl .mean .truth{color:var(--vermilion-deep)}
+  .add .mean .truth{color:var(--pine-deep)}
+
+  /* demo sentences */
+  .demo{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px 22px;box-shadow:var(--shadow);margin:24px 0;
+  }
+  .demo h4{
+    font-family:"Shippori Mincho",serif;font-size:14px;color:var(--ink-faint);
+    font-weight:700;letter-spacing:.06em;margin-bottom:18px;display:flex;align-items:center;gap:8px;
+  }
+  .demo h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .sent{
+    font-family:"Fraunces",serif;font-size:clamp(18px,4.6vw,23px);line-height:1.75;
+    margin:0 0 6px;
+  }
+  .sent + .jp{font-size:13.5px;color:var(--ink-faint);margin-bottom:22px}
+  .sent:last-of-type + .jp{margin-bottom:0}
+  .strike{
+    color:var(--vermilion);text-decoration:line-through;text-decoration-thickness:2.5px;
+    text-decoration-color:var(--vermilion);opacity:.85;
+  }
+  .keep{
+    color:var(--pine-deep);position:relative;font-weight:600;
+    background:linear-gradient(transparent 62%, var(--pine-wash) 62%);padding:0 1px;
+  }
+  .added{
+    color:var(--pine-deep);font-weight:600;
+    border-bottom:2.5px solid var(--pine);
+  }
+  .marker{
+    font-weight:900;
+    border-radius:5px;padding:0 4px;
+  }
+  .marker.only{background:var(--pine);color:#fff}
+  .marker.bare{background:var(--vermilion);color:#fff}
+
+  /* rule box */
+  .rule{
+    border-radius:18px;padding:26px 24px;margin:24px 0;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#2a2220,#3a302c);color:#f6efe3;
+    box-shadow:0 20px 44px -22px rgba(42,34,32,.6);
+  }
+  .rule::before{
+    content:"RULE";position:absolute;top:14px;right:18px;font-family:"Fraunces",serif;
+    font-style:italic;font-size:13px;letter-spacing:.18em;color:rgba(246,239,227,.4);
+  }
+  .rule h4{font-family:"Shippori Mincho",serif;font-size:16px;color:var(--gold);margin-bottom:14px;letter-spacing:.03em}
+  .rule .big{font-family:"Shippori Mincho",serif;font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.65}
+  .rule .big .liv{color:#7fd6a2}
+  .rule .big .die{color:#f3937e}
+  .rule p{font-size:13.5px;color:rgba(246,239,227,.78);margin-top:14px}
+  .rule .o{font-family:"Fraunces",serif;font-style:italic;font-weight:600}
+
+  .sech{
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:20px;margin:36px 0 4px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .sech .num{font-family:"Fraunces",serif;font-style:italic;color:var(--vermilion);font-size:16px}
+  .secd{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
+
+  .note{
+    background:var(--paper-2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
+    padding:16px 18px;font-size:14px;color:var(--ink-soft);margin:18px 0;
+  }
+  .note b{color:var(--ink)}
+  .note .en{font-family:"Fraunces",serif;font-style:italic}
+  .vchip{
+    display:inline-block;font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+    background:#fff;border:1px solid var(--line);border-radius:30px;padding:2px 10px;
+    margin:3px 4px 3px 0;font-size:13px;
+  }
+  .vchip .ar{color:var(--vermilion);font-style:normal;margin:0 4px}
+
+  .start-quiz{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    margin-top:26px;background:var(--vermilion);color:#fff;border:none;cursor:pointer;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:16px;letter-spacing:.04em;
+    padding:17px;border-radius:14px;box-shadow:0 14px 30px -14px var(--vermilion);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .start-quiz:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px var(--vermilion)}
+  .start-quiz:active{transform:translateY(0)}
+  .start-quiz .ar{font-family:"Fraunces",serif;font-style:italic}
+
+  /* ---------- Quiz ---------- */
+  .qintro{text-align:center;padding:18px 0 6px}
+  .qintro .badge{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:600;color:var(--vermilion);
+    font-size:14px;letter-spacing:.04em;
+  }
+  .qintro h2{font-family:"Shippori Mincho",serif;font-size:26px;font-weight:800;margin:6px 0 10px}
+  .qintro p{color:var(--ink-soft);font-size:14.5px;max-width:46ch;margin:0 auto 8px}
+  .legend{display:flex;gap:18px;justify-content:center;margin:20px 0 4px;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft)}
+  .legend .dot{width:11px;height:11px;border-radius:3px}
+  .legend .r{background:var(--vermilion)}.legend .g{background:var(--pine)}
+
+  .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .pcount{font-family:"Fraunces",serif;font-style:italic;font-size:14px;color:var(--ink-faint)}
+  .pcount b{color:var(--ink);font-style:normal;font-weight:600}
+  .pscore{font-size:13px;color:var(--ink-faint)}
+  .pscore b{color:var(--pine-deep);font-weight:700}
+  .bar{height:6px;background:var(--paper-2);border-radius:6px;overflow:hidden;margin-bottom:22px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vermilion),var(--gold));border-radius:6px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+
+  .qcard{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 22px;box-shadow:var(--shadow);
+  }
+  .qkind{
+    font-family:"Fraunces",serif;font-style:italic;font-size:12.5px;color:var(--gold);
+    letter-spacing:.04em;margin-bottom:12px;font-weight:600;
+  }
+  .qprompt{
+    font-family:"Fraunces",serif;font-size:clamp(20px,5vw,26px);line-height:1.6;
+    font-weight:600;margin-bottom:6px;
+  }
+  .qprompt.jpq{font-family:"Shippori Mincho",serif;font-size:clamp(18px,4.6vw,22px);font-weight:700}
+  .qask{font-size:14px;color:var(--ink-soft);margin:10px 0 20px}
+  .qask b{color:var(--ink)}
+
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:13px;
+    padding:15px 16px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);
+    display:flex;align-items:center;gap:13px;transition:border-color .15s,background .15s,transform .1s;
+    line-height:1.6;
+  }
+  .opt .en{font-family:"Fraunces",serif;font-size:15.5px}
+  .opt:hover:not(:disabled){border-color:var(--ink-faint);transform:translateX(2px)}
+  .opt:disabled{cursor:default}
+  .opt .key{
+    flex:none;width:26px;height:26px;border-radius:8px;background:var(--paper-2);
+    display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:600;font-size:13px;
+    color:var(--ink-soft);transition:.15s;
+  }
+  .opt.correct{border-color:var(--pine);background:var(--pine-wash)}
+  .opt.correct .key{background:var(--pine);color:#fff}
+  .opt.wrong{border-color:var(--vermilion);background:var(--vermilion-wash)}
+  .opt.wrong .key{background:var(--vermilion);color:#fff}
+  .opt.dim{opacity:.5}
+
+  .fb{margin-top:18px;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.8;
+    display:none;animation:rise .35s ease}
+  .fb.show{display:block}
+  .fb.ok{background:var(--pine-wash);border:1px solid #b9d8c2}
+  .fb.ng{background:var(--vermilion-wash);border:1px solid #eec3b7}
+  .fb .ttl{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15px;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+  .fb.ok .ttl{color:var(--pine-deep)}
+  .fb.ng .ttl{color:var(--vermilion-deep)}
+  .fb .ttl .ic{font-family:"Fraunces",serif;font-style:italic}
+  .fb p{color:var(--ink-soft)}
+  .fb .en{font-family:"Fraunces",serif;font-style:italic;color:var(--ink)}
+  .fb .strike{font-style:normal}
+
+  .next{
+    margin-top:18px;width:100%;background:var(--ink);color:var(--paper);border:none;cursor:pointer;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:15px;letter-spacing:.05em;
+    padding:15px;border-radius:13px;display:none;align-items:center;justify-content:center;gap:9px;
+    transition:transform .15s,opacity .15s;
+  }
+  .next.show{display:flex}
+  .next:hover{transform:translateY(-2px)}
+  .next .ar{font-family:"Fraunces",serif;font-style:italic}
+
+  /* results */
+  .results{text-align:center;padding:14px 0}
+  .results .ring-wrap{position:relative;width:170px;height:170px;margin:6px auto 18px}
+  .results svg{transform:rotate(-90deg)}
+  .results .pct{
+    position:absolute;inset:0;display:grid;place-content:center;
+    font-family:"Fraunces",serif;font-weight:900;font-size:42px;color:var(--ink);
+  }
+  .results .pct small{display:block;font-size:13px;font-weight:600;font-style:italic;color:var(--ink-faint);margin-top:-4px}
+  .results h2{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;margin-bottom:6px}
+  .results .verdict{color:var(--ink-soft);font-size:15px;max-width:42ch;margin:0 auto 6px}
+  .results .tally{font-family:"Fraunces",serif;font-style:italic;color:var(--ink-faint);font-size:14px;margin-top:6px}
+  .again{
+    display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--vermilion);
+    color:#fff;border:none;cursor:pointer;font-family:"Shippori Mincho",serif;font-weight:700;
+    font-size:15px;padding:15px 30px;border-radius:13px;box-shadow:0 14px 30px -14px var(--vermilion);
+    transition:transform .15s;
+  }
+  .again:hover{transform:translateY(-2px)}
+  .again .ar{font-family:"Fraunces",serif;font-style:italic}
+  .review{text-align:left;margin-top:30px}
+  .review h3{font-family:"Shippori Mincho",serif;font-size:16px;margin-bottom:12px;color:var(--ink-soft)}
+  .rev{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;align-items:flex-start}
+  .rev .mk{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-family:"Fraunces",serif;margin-top:2px}
+  .rev .mk.o{background:var(--pine-wash);color:var(--pine-deep)}
+  .rev .mk.x{background:var(--vermilion-wash);color:var(--vermilion-deep)}
+  .rev .q{font-family:"Fraunces",serif;font-style:italic;color:var(--ink);line-height:1.5}
+  .rev .q .jp{font-family:"Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--ink-soft);font-size:13px;display:block;margin-top:2px}
+
+  footer{text-align:center;color:var(--ink-faint);font-size:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+  footer .en{font-family:"Fraunces",serif;font-style:italic}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Spot the claim · 主張を見抜く</div>
+    <h1><span class="en">not</span> <span class="A en"><i>A</i></span> but <span class="en"><i>B</i></span><span class="slash">/</span><span class="en">not only</span> <span class="en"><i>A</i></span></h1>
+    <p class="sub">「A ではなく B だ」と「A だけでなく B も」。形がそっくりな2つを、<b style="color:var(--ink)">only ひとつ</b>で一瞬に見分ける。</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab" id="t-lesson" aria-selected="true" onclick="showTab('lesson')"><span class="n">01</span>解説</button>
+    <button class="tab" id="t-quiz" aria-selected="false" onclick="showTab('quiz')"><span class="n">02</span>練習</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ LESSON ============ -->
+  <section class="panel on" id="p-lesson">
+    <p class="lead">この2つで迷うのは当然です。どちらも <span class="en" style="font-family:'Fraunces',serif;font-style:italic">not A</span> で始まり、<b>顔がまったく同じ</b>だから。決定的に違うのは <b>A が本当か嘘か</b> ―― そしてそれを教えてくれるのが <b>only</b> の一語だけです。</p>
+
+    <div class="duo">
+      <div class="pcard repl">
+        <span class="ptag">置換 · replace</span>
+        <h3>not A but B</h3>
+        <div class="gloss">A ではなく B だ</div>
+        <div class="formula"><span class="neg">not</span> <span class="A"><i>A</i></span> but <span class="B"><i>B</i></span></div>
+        <p class="mean">A を否定して B に<b>乗り換える</b>。<br><span class="truth">A は嘘・B が本当。</span></p>
+      </div>
+      <div class="pcard add">
+        <span class="ptag">追加 · add</span>
+        <h3>not only A but also B</h3>
+        <div class="gloss">A だけでなく B も</div>
+        <div class="formula"><span class="neg">not only</span> <span class="A"><i>A</i></span> but also <span class="B"><i>B</i></span></div>
+        <p class="mean">A はそのまま、B を<b>上乗せ</b>する。<br><span class="truth">A も本当・B も本当。</span></p>
+      </div>
+    </div>
+
+    <!-- demo -->
+    <div class="demo">
+      <h4>同じ人物・同じ単語で見比べる</h4>
+
+      <p class="sent">He is <span class="marker bare">not</span> a <span class="strike">doctor</span> but a teacher.</p>
+      <p class="jp">彼は医者<b>ではなく</b>教師だ。 → <span style="color:var(--vermilion-deep)">doctor は消える（彼は医者ではない）</span></p>
+
+      <p class="sent">He is <span class="marker only">not only</span> a <span class="keep">doctor</span> but also a <span class="added">teacher</span>.</p>
+      <p class="jp">彼は医者である<b>だけでなく</b>教師でも<b>ある</b>。 → <span style="color:var(--pine-deep)">doctor は生き残る（医者でもあり教師でもある）</span></p>
+    </div>
+
+    <!-- rule -->
+    <div class="rule">
+      <h4>見分けの一手</h4>
+      <p class="big"><span class=" o">only</span>（simply）があれば A は<span class="liv">生き残る</span>。<br><span class="o">only</span> がなければ A は<span class="die">死ぬ</span>。</p>
+      <p>but の有無で見分けようとすると、長文で but が消えた瞬間に崩れます。見るべきは <span class=" o">but</span> ではなく <span class=" o">only / simply</span>。これ一本で、文がどれだけ長くなっても判定がぶれません。</p>
+    </div>
+
+    <!-- vanishing but -->
+    <h3 class="sech"><span class="num">i.</span>消える but とつなげる</h3>
+    <p class="secd">どちらのパターンも、<span class="en" style="font-family:'Fraunces',serif;font-style:italic">.</span> ピリオドで文が切れると接続詞 but は不要になり、姿を消します。</p>
+    <div class="note">
+      <b>Advertising is <span style="color:var(--vermilion)">not the only</span> way to earn money. Many creators use subscriptions.</b><br>
+      <span class="en">not the only</span> は <span class="en">not only</span> の変形。2文目の前に <b>消えた But</b> を補えば「広告だけでなく定額制でも」と主張が読めます。<b>the only / only を見たら “積み上げ型” を疑う</b>のがコツ。
+    </div>
+
+    <!-- variations -->
+    <h3 class="sech"><span class="num">ii.</span>変形に強くなる</h3>
+    <p class="secd">not only A but also B は、語を入れ替えた姿でよく出ます。暗記より「<b style="color:var(--ink)">変形が起きる</b>」と頭の片隅に置くこと。</p>
+    <div style="margin-bottom:6px">
+      <span class="vchip">only<span class="ar">→</span>simply / merely / just</span>
+      <span class="vchip">also<span class="ar">→</span>as well / too</span>
+      <span class="vchip">but also<span class="ar">→</span>;（セミコロン）</span>
+    </div>
+    <div class="note">
+      <b>She is <span style="color:var(--pine-deep)">not simply</span> an artist; she is a teacher <span style="color:var(--pine-deep)">as well</span>.</b><br>
+      simply = only、as well = also。「彼女は芸術家であり、かつ教師でもある」。形が違っても、<span class="en">simply</span> を見た瞬間に <b>追加型</b>だと分かります。
+    </div>
+
+    <button class="start-quiz" onclick="showTab('quiz')">練習問題で確かめる <span class="ar">→</span></button>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="p-quiz">
+    <!-- intro -->
+    <div id="quiz-intro">
+      <div class="qintro">
+        <div class="badge">12 questions</div>
+        <h2>見分けトレーニング</h2>
+        <p>文を読んで「A は本当か嘘か」「置換か追加か」を判定します。1問ごとに解説が出ます。</p>
+        <div class="legend">
+          <span><i class="dot r"></i>置換 / A は嘘 (not A but B)</span>
+          <span><i class="dot g"></i>追加 / A は本当 (not only)</span>
+        </div>
+      </div>
+      <button class="start-quiz" onclick="startQuiz()">スタート <span class="ar">→</span></button>
+    </div>
+
+    <!-- live quiz -->
+    <div id="quiz-live" style="display:none">
+      <div class="progress-row">
+        <span class="pcount">Q<b id="qnow">1</b> <span style="opacity:.5">/ 12</span></span>
+        <span class="pscore">正解 <b id="qscore">0</b></span>
+      </div>
+      <div class="bar"><i id="qbar" style="width:0%"></i></div>
+      <div class="qcard">
+        <div class="qkind" id="qkind"></div>
+        <div id="qprompt"></div>
+        <div class="qask" id="qask"></div>
+        <div class="opts" id="qopts"></div>
+        <div class="fb" id="qfb"></div>
+        <button class="next" id="qnext" onclick="nextQ()">次の問題 <span class="ar">→</span></button>
+      </div>
+    </div>
+
+    <!-- results -->
+    <div id="quiz-results" style="display:none"></div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="en">not A but B</span> ・ <span class="en">not only A but also B</span> trainer<br>
+  only を見れば A の生死がわかる。
+</footer>
+
+<script>
+/* ---------- tabs ---------- */
+function showTab(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+  document.getElementById('t-lesson').setAttribute('aria-selected', name==='lesson');
+  document.getElementById('t-quiz').setAttribute('aria-selected', name==='quiz');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- quiz data ----------
+   kind: small italic label
+   prompt: html shown big ; jpq:true uses JP serif
+   ask: instruction line
+   opts: [{html, correct, type:'r'|'g'}]
+   explain: html shown after answering
+*/
+const BANK = [
+  {
+    kind:"判定 · A は本当？嘘？", jpq:false,
+    prompt:"He is <b>not</b> a teacher <b>but</b> a doctor.",
+    ask:"<b>teacher（A）</b>について、彼は教師ですか？",
+    opts:[
+      {html:"教師ではない", correct:true, type:'r'},
+      {html:"教師だ", correct:false, type:'r'}
+    ],
+    explain:"<b>not A but B</b>（置換）。A を否定して B に乗り換えるので、<span class='en'>teacher</span> は<span class='strike'>消える</span>。彼は教師<b>ではなく</b>医者です。",
+    label:{q:"He is not a teacher but a doctor.", jp:"彼は教師ではなく医者だ"}
+  },
+  {
+    kind:"判定 · A は本当？嘘？", jpq:false,
+    prompt:"She speaks <b>not only</b> English <b>but also</b> French.",
+    ask:"<b>English（A）</b>について、彼女は英語を話せますか？",
+    opts:[
+      {html:"話せる", correct:true, type:'g'},
+      {html:"話せない", correct:false, type:'g'}
+    ],
+    explain:"<b>not only A but also B</b>（追加）。A はそのまま残し B を足すので、英語<b>も</b>フランス語<b>も</b>話せます。<span class='en'>only</span> があれば A は生き残る。",
+    label:{q:"She speaks not only English but also French.", jp:"英語だけでなくフランス語も話せる"}
+  },
+  {
+    kind:"和文→英文 · 構造を選ぶ", jpq:true,
+    prompt:"彼は教師ではなく医者だ。",
+    ask:"正しい英文はどちら？",
+    opts:[
+      {html:"<span class='en'>He is not a teacher but a doctor.</span>", correct:true, type:'r'},
+      {html:"<span class='en'>He is not only a teacher but also a doctor.</span>", correct:false, type:'r'}
+    ],
+    explain:"「<b>〜ではなく</b>」＝乗り換え＝<b>not A but B</b>。<span class='en'>only</span> を入れると「教師でもあり医者でもある」になって意味が変わります。",
+    label:{q:"He is not a teacher but a doctor.", jp:"〜ではなく → 置換"}
+  },
+  {
+    kind:"和文→英文 · 構造を選ぶ", jpq:true,
+    prompt:"彼は教師であるだけでなく医者でもある。",
+    ask:"正しい英文はどちら？",
+    opts:[
+      {html:"<span class='en'>He is not a teacher but a doctor.</span>", correct:false, type:'g'},
+      {html:"<span class='en'>He is not only a teacher but also a doctor.</span>", correct:true, type:'g'}
+    ],
+    explain:"「<b>〜だけでなく…も</b>」＝上乗せ＝<b>not only A but also B</b>。A（教師）も B（医者）も両方とも本当です。",
+    label:{q:"He is not only a teacher but also a doctor.", jp:"〜だけでなく…も → 追加"}
+  },
+  {
+    kind:"判定 · 何が問題？", jpq:false,
+    prompt:"The problem is <b>not</b> money <b>but</b> time.",
+    ask:"本当の問題はどちら？",
+    opts:[
+      {html:"時間", correct:true, type:'r'},
+      {html:"お金", correct:false, type:'r'}
+    ],
+    explain:"<b>not A but B</b>。<span class='en'>money</span> を否定して <span class='en'>time</span> に置き換え。問題は<b>お金ではなく時間</b>です。",
+    label:{q:"The problem is not money but time.", jp:"問題は時間"}
+  },
+  {
+    kind:"判定 · A は本当？嘘？", jpq:false,
+    prompt:"He lost <b>not only</b> his job <b>but also</b> his family.",
+    ask:"<b>job（A）</b>について、彼は仕事を失いましたか？",
+    opts:[
+      {html:"失った", correct:true, type:'g'},
+      {html:"失っていない", correct:false, type:'g'}
+    ],
+    explain:"<b>not only A but also B</b>。A は本当のまま B が加わる ―― 仕事<b>も</b>家族<b>も</b>失いました。意味が強まる表現です。",
+    label:{q:"He lost not only his job but also his family.", jp:"仕事も家族も失った"}
+  },
+  {
+    kind:"only の有無 · ① only なし", jpq:false,
+    prompt:"He is <b>not</b> a doctor <b>but</b> a teacher.",
+    ask:"<span class='en' style='font-style:italic'>only</span> が<b>ない</b>とき、彼は医者ですか？",
+    opts:[
+      {html:"医者ではない", correct:true, type:'r'},
+      {html:"医者だ", correct:false, type:'r'}
+    ],
+    explain:"<span class='en'>only</span> なし → <b>not A but B</b> → A は<b>死ぬ</b>。彼は医者ではなく教師です。次の問題で <span class='en'>only</span> を足してみます。",
+    label:{q:"He is not a doctor but a teacher.", jp:"only なし → 医者ではない"}
+  },
+  {
+    kind:"only の有無 · ② only あり", jpq:false,
+    prompt:"He is <b>not only</b> a doctor <b>but also</b> a teacher.",
+    ask:"<span class='en' style='font-style:italic'>only</span> を<b>足す</b>と、彼は医者ですか？",
+    opts:[
+      {html:"医者だ", correct:true, type:'g'},
+      {html:"医者ではない", correct:false, type:'g'}
+    ],
+    explain:"<span class='en'>only</span> あり → <b>not only A but also B</b> → A は<b>生き残る</b>。彼は医者でもあり教師でもある。<b>同じ文でも only ひとつで意味が反転</b>します。",
+    label:{q:"He is not only a doctor but also a teacher.", jp:"only あり → 医者でもある"}
+  },
+  {
+    kind:"消える but · 主張を見抜く", jpq:false,
+    prompt:"Advertising is <b>not the only</b> way to earn money. Many creators use subscriptions.",
+    ask:"この2文の構造は？",
+    opts:[
+      {html:"<span class='en'>not only A. (But) B</span> の変形（but が省略）", correct:true, type:'g'},
+      {html:"<span class='en'>not A but B</span>（置換）", correct:false, type:'r'}
+    ],
+    explain:"<span class='en'>not the only</span> は <span class='en'>not only</span> の変形。ピリオドで文が切れて <b>But が消えて</b>います。2文目の前に But を補うと「広告だけでなく定額制でも」と主張が読めます。",
+    label:{q:"…not the only way… . Many creators…", jp:"not only の変形・But 省略"}
+  },
+  {
+    kind:"変形 · simply / as well", jpq:false,
+    prompt:"She is <b>not simply</b> an artist; she is a teacher <b>as well</b>.",
+    ask:"この文の構造は？",
+    opts:[
+      {html:"<span class='en'>not only A but also B</span> の変形", correct:true, type:'g'},
+      {html:"<span class='en'>not A but B</span>（置換）", correct:false, type:'r'}
+    ],
+    explain:"<span class='en'>simply = only</span>、<span class='en'>as well = also</span>、セミコロンが <span class='en'>but</span> の代わり。「芸術家であり、かつ教師でもある」。語が変わっても <span class='en'>simply</span> を見れば追加型と分かります。",
+    label:{q:"She is not simply an artist; … as well.", jp:"simply=only / as well=also"}
+  },
+  {
+    kind:"判定 · 大事なのは？", jpq:false,
+    prompt:"What matters is <b>not</b> how long you live <b>but</b> how you live.",
+    ask:"大事なのはどちら？",
+    opts:[
+      {html:"どう生きるか", correct:true, type:'r'},
+      {html:"どれだけ長く生きるか", correct:false, type:'r'}
+    ],
+    explain:"<b>not A but B</b>。「長さ」を否定して「生き方」を主張。大事なのは<b>長さではなく生き方</b>です。",
+    label:{q:"…not how long you live but how you live.", jp:"大事なのは生き方"}
+  },
+  {
+    kind:"総まとめ · 最重要ポイント", jpq:true,
+    prompt:"2つを見分ける、いちばん確実な手がかりは？",
+    ask:"最も信頼できるのは？",
+    opts:[
+      {html:"<span class='en' style='font-style:italic'>only</span>（simply）があるかどうか", correct:true, type:'g'},
+      {html:"<span class='en' style='font-style:italic'>but</span> があるかどうか", correct:false, type:'r'},
+      {html:"A が名詞かどうか", correct:false, type:'r'}
+    ],
+    explain:"答えは <b>only</b>。<span class='en'>but</span> はピリオドで消えるので当てになりません。<b>only があれば A は生き残る（追加）、なければ A は死ぬ（置換）</b> ―― これ一本で長文でもぶれません。",
+    label:{q:"見分けの手がかりは only", jp:"only があれば A は生き残る"}
+  }
+];
+
+/* ---------- quiz engine ---------- */
+let order=[], idx=0, score=0, answered=false, log=[];
+const TOTAL = BANK.length;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order = BANK.map((_,i)=>i); // keep pedagogical order (paired only-questions stay adjacent)
+  idx=0; score=0; log=[];
+  document.getElementById('quiz-intro').style.display='none';
+  document.getElementById('quiz-results').style.display='none';
+  document.getElementById('quiz-live').style.display='block';
+  document.querySelector('.tabs-inner');
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderQ(){
+  answered=false;
+  const q = BANK[order[idx]];
+  document.getElementById('qnow').textContent = idx+1;
+  document.getElementById('qscore').textContent = score;
+  document.getElementById('qbar').style.width = (idx/TOTAL*100)+'%';
+  document.getElementById('qkind').textContent = q.kind;
+  const pr = document.getElementById('qprompt');
+  pr.className = 'qprompt' + (q.jpq?' jpq':'');
+  pr.innerHTML = q.prompt;
+  document.getElementById('qask').innerHTML = q.ask;
+
+  // shuffle option order but track correctness
+  const opts = shuffle(q.opts.map((o,i)=>({...o,oi:i})));
+  const keys=['A','B','C','D'];
+  const box = document.getElementById('qopts');
+  box.innerHTML='';
+  opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML = `<span class="key">${keys[i]}</span><span>${o.html}</span>`;
+    b.onclick = ()=>choose(b, o, q);
+    box.appendChild(b);
+  });
+  const fb=document.getElementById('qfb'); fb.className='fb'; fb.innerHTML='';
+  document.getElementById('qnext').classList.remove('show');
+  document.getElementById('qnext').innerHTML = (idx===TOTAL-1)
+    ? '結果を見る <span class="ar">→</span>' : '次の問題 <span class="ar">→</span>';
+}
+
+function choose(btn, opt, q){
+  if(answered) return;
+  answered=true;
+  const correct = opt.correct;
+  if(correct) score++;
+  log.push({label:q.label, correct});
+
+  const buttons=[...document.querySelectorAll('#qopts .opt')];
+  buttons.forEach(b=>{
+    b.disabled=true;
+    const isThis = b===btn;
+    const txt = b.querySelector('span:last-child').innerHTML;
+    // find matching opt object to know if it's the correct one
+  });
+  // mark correctness: re-evaluate by matching the rendered correct option
+  buttons.forEach(b=>{
+    b.disabled=true;
+  });
+  // Simpler: mark chosen + reveal correct
+  buttons.forEach(b=>{ b.classList.add('dim'); });
+  btn.classList.remove('dim');
+  if(correct){
+    btn.classList.add('correct');
+  }else{
+    btn.classList.add('wrong');
+    // reveal the correct one
+    buttons.forEach(b=>{
+      const label=b.querySelector('span:last-child').innerHTML;
+    });
+    // find correct button by data
+  }
+  // reveal correct answer button (search by correctness flag stored on click handlers)
+  revealCorrect(buttons, q);
+
+  document.getElementById('qscore').textContent = score;
+
+  const fb=document.getElementById('qfb');
+  fb.className = 'fb show ' + (correct?'ok':'ng');
+  fb.innerHTML = `<div class="ttl"><span class="ic">${correct?'Correct':'Not quite'}</span>${correct?'正解':'おしい'}</div><p>${q.explain}</p>`;
+  document.getElementById('qnext').classList.add('show');
+}
+
+/* reveal correct option by re-rendering correctness from q (robust) */
+function revealCorrect(buttons, q){
+  // map current button text to opt.correct
+  buttons.forEach(b=>{
+    const html=b.querySelector('span:last-child').innerHTML;
+    const match=q.opts.find(o=>o.html===html);
+    if(match && match.correct && !b.classList.contains('correct')){
+      b.classList.remove('dim','wrong');
+      b.classList.add('correct');
+    }
+  });
+}
+
+function nextQ(){
+  if(idx===TOTAL-1){ showResults(); return; }
+  idx++; renderQ();
+  document.getElementById('quiz-live').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showResults(){
+  document.getElementById('qbar').style.width='100%';
+  document.getElementById('quiz-live').style.display='none';
+  const pct = Math.round(score/TOTAL*100);
+  let verdict, head;
+  if(pct===100){head="満点！";verdict="only を完全に味方につけています。生徒さんにもこの一語で教えてあげてください。";}
+  else if(pct>=80){head="バッチリ";verdict="判定の軸は安定しています。間違えた所だけ見直せば完璧です。";}
+  else if(pct>=50){head="あと一歩";verdict="「only があれば A は生き残る、なければ死ぬ」を口に出して反復しましょう。";}
+  else {head="もう一度";verdict="解説に戻って、置換＝赤い取り消し線／追加＝緑の下線のイメージを焼き付けましょう。";}
+
+  const C=2*Math.PI*72;
+  const off=C*(1-pct/100);
+  const wrong = TOTAL-score;
+
+  let revHtml = log.map(l=>`
+    <div class="rev">
+      <span class="mk ${l.correct?'o':'x'}">${l.correct?'○':'×'}</span>
+      <span class="q">${l.label.q}<span class="jp">${l.label.jp}</span></span>
+    </div>`).join('');
+
+  const r=document.getElementById('quiz-results');
+  r.style.display='block';
+  r.innerHTML=`
+    <div class="results">
+      <div class="ring-wrap">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="72" fill="none" stroke="#efe5d4" stroke-width="13"/>
+          <circle cx="85" cy="85" r="72" fill="none" stroke="url(#g)" stroke-width="13"
+            stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"
+            id="ring"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#cf3a23"/><stop offset="1" stop-color="#c08a2d"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="pct">${pct}<small>${score} / ${TOTAL}</small></div>
+      </div>
+      <h2>${head}</h2>
+      <p class="verdict">${verdict}</p>
+      <p class="tally">○ ${score}　×&nbsp;${wrong}</p>
+      <button class="again" onclick="startQuiz()"><span class="ar">↻</span> もう一度</button>
+      <div class="review">
+        <h3>ふりかえり</h3>
+        ${revHtml}
+      </div>
+    </div>`;
+  // animate ring
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=>{
+    const ring=document.getElementById('ring');
+    ring.style.transition='stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)';
+    ring.style.strokeDashoffset=off;
+  });});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
